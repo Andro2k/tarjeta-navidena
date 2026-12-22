@@ -68,15 +68,25 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
     <a id="credito" target="_blank" rel="noopener" hidden>Fondo: Wallhaven</a>
   </main>
   <aside class="reverso" inert>
-    <h2 aria-label="Detrás de la tarjeta">Detrás de la tarjeta</h2>
-    <p>De {nombre}, para mis compañeros de Aplicaciones Web de la Escuela Politécnica Nacional. ¡Felices fiestas y buen 2027!</p>
-    <ul>
-      <li>Hecha con Astro, CSS en 3D y JavaScript.</li>
-      <li>Los fondos llegan de Wallhaven a través de una ruta del servidor, para evitar el error de CORS.</li>
-      <li>La música se genera con Web Audio.</li>
-      <li>Publicada con Netlify.</li>
-    </ul>
-    <p>Herramienta de IA: Claude (Anthropic). Prompt principal: «Ayúdame a hacer una tarjeta navideña con Astro que se vea como mis referencias y gire por ambos lados».</p>
+    <div class="postal">
+      <div class="carta">
+        <h2 aria-label="Detrás de la tarjeta">Detrás de la tarjeta</h2>
+        <p>De {nombre}, para mis compañeros de Aplicaciones Web. ¡Felices fiestas y buen 2027!</p>
+        <ul>
+          <li>Hecha con Astro, CSS en 3D y JavaScript.</li>
+          <li>Fondos de Wallhaven, pedidos desde el servidor para evitar el error de CORS.</li>
+          <li>Música generada con Web Audio.</li>
+          <li>Publicada con Netlify.</li>
+        </ul>
+        <p class="ia">Herramienta de IA: Claude (Anthropic). Prompt principal: «Ayúdame a hacer una tarjeta navideña con Astro que se vea como mis referencias y gire por ambos lados»</p>
+      </div>
+      <div class="sellos">
+        <figure class="estampilla"><img src="/img/epn.png" alt="Escudo de la EPN" /><figcaption>EPN Ecuador</figcaption></figure>
+        <figure class="estampilla"><img src="/img/fablab.png" alt="Logo de FabLab" /><figcaption>FabLab</figcaption></figure>
+        <span class="matasellos" aria-hidden="true">QUITO<br />25 DIC<br />2026</span>
+        <img class="monita" src="/img/monita.png" alt="Chica de anime vestida de Santa con un saco de regalos" />
+      </div>
+    </div>
   </aside>
   </div>
   <button id="girar">Girar tarjeta</button>
