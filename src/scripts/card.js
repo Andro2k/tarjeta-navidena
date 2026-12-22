@@ -9,19 +9,6 @@ document.querySelectorAll('[data-paso]').forEach((b) => b.addEventListener('clic
   document.querySelector('#contador').textContent = `${actual + 1} / ${paginas.length}`;
 }));
 
-// Petición simulada: primero falla por CORS y luego responde 200
-const respuestas = [
-  ['GET /api/navidad', 'Enviar petición'],
-  ['CORS error: el Grinch bloqueó tu origen.', 'Permitir el origen'],
-  ['200 OK\n{ "mensaje": "Commits sin conflictos y vacaciones sin 404",\n  "deberes": null }', 'Volver a empezar'],
-];
-let paso = 0;
-const boton = document.querySelector('#enviar');
-boton.addEventListener('click', () => {
-  paso = (paso + 1) % respuestas.length;
-  [document.querySelector('#respuesta').textContent, boton.textContent] = respuestas[paso];
-});
-
 // Fondos: se cruzan con un desvanecido cada cierto tiempo
 const ESPERA = 12000;
 const capas = document.querySelectorAll('.fondo');
