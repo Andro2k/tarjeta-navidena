@@ -22,19 +22,54 @@ boton.addEventListener('click', () => {
   [document.querySelector('#respuesta').textContent, boton.textContent] = respuestas[paso];
 });
 
-// Fondo distinto en cada recarga; si falla, queda el diseño ilustrado
-async function ponerFondo() {
+// Fondos: se cruzan con un desvanecido cada cierto tiempo
+const ESPERA = 12000;
+const capas = document.querySelectorAll('.fondo');
+const pausa = document.querySelector('#pausa');
+const credito = document.querySelector('#credito');
+let visible = 0;
+let pausado = false;
+let temporizador;
+
+async function cargarFondo() {
   const res = await fetch('/api/fondo');
-  if (!res.ok) return;
-  const { imagen, fuente } = await res.json();
+  if (!res.ok) throw new Error('Sin fondo');
+  const datos = await res.json();
   const foto = new Image();
-  foto.onload = () => {
-    tarjeta.style.setProperty('--foto', `url("${imagen}")`);
+  foto.src = datos.imagen;
+  await foto.decode();
+  return datos;
+}
+
+async function cambiarFondo(primero = false) {
+  try {
+    const { imagen, fuente } = await cargarFondo();
+    if (pausado && !primero) return;
+    const siguiente = 1 - visible;
+    capas[siguiente].style.setProperty('--foto', `url("${imagen}")`);
+    capas[siguiente].classList.add('visible');
+    capas[visible].classList.remove('visible');
+    visible = siguiente;
     tarjeta.classList.add('con-foto');
-    const credito = document.querySelector('#credito');
     credito.href = fuente;
     credito.hidden = false;
-  };
-  foto.src = imagen;
+    pausa.hidden = false;
+  } catch {
+    // Sin ninguna foto todavía: se muestra el diseño ilustrado
+  }
+  tarjeta.classList.remove('cargando');
+  programar();
 }
-ponerFondo().catch(() => {});
+
+function programar() {
+  clearTimeout(temporizador);
+  if (!pausado) temporizador = setTimeout(cambiarFondo, ESPERA);
+}
+
+pausa.addEventListener('click', () => {
+  pausado = !pausado;
+  pausa.textContent = pausado ? 'Reanudar fondo' : 'Detener fondo';
+  programar();
+});
+
+cambiarFondo(true);
