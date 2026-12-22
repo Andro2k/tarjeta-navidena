@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad, Aplicaciones Web</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<main>
+  <div class="luces" aria-hidden="true"></div>
+  <h1>Feliz Navidad,<br>Aplicaciones Web</h1>
+  <p class="sub">Escuela Politécnica Nacional</p>
+  <pre id="arbol" aria-hidden="true"></pre>
+  <div class="consola">
+    <p class="peticion"><b>GET</b> /api/navidad <span id="estado">pendiente</span></p>
+    <pre id="respuesta" aria-live="polite">Envía la petición para abrir tu regalo.</pre>
+    <button id="enviar">Enviar petición</button>
+  </div>
+  <p class="firma">Con cariño, <span id="nombre"></span></p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
