@@ -12,6 +12,8 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&family=Oswald:wght@600&display=swap" />
 </head>
 <body>
+  <div class="escena">
+  <div class="giro">
   <main class="tarjeta cargando" data-slide="0">
     <div class="fondo" aria-hidden="true"></div>
     <div class="fondo" aria-hidden="true"></div>
@@ -65,6 +67,20 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
     </div>
     <a id="credito" target="_blank" rel="noopener" hidden>Fondo: Wallhaven</a>
   </main>
-  <script>import '../scripts/card.js'; import '../scripts/musica.js';</script>
+  <aside class="reverso" inert>
+    <h2 aria-label="Detrás de la tarjeta">Detrás de la tarjeta</h2>
+    <p>De {nombre}, para mis compañeros de Aplicaciones Web de la Escuela Politécnica Nacional. ¡Felices fiestas y buen 2027!</p>
+    <ul>
+      <li>Hecha con Astro, CSS en 3D y JavaScript.</li>
+      <li>Los fondos llegan de Wallhaven a través de una ruta del servidor, para evitar el error de CORS.</li>
+      <li>La música se genera con Web Audio.</li>
+      <li>Publicada con Netlify.</li>
+    </ul>
+    <p>Herramienta de IA: Claude (Anthropic). Prompt principal: «Ayúdame a hacer una tarjeta navideña con Astro que se vea como mis referencias y gire por ambos lados».</p>
+  </aside>
+  </div>
+  <button id="girar">Girar tarjeta</button>
+  </div>
+  <script>import '../scripts/card.js'; import '../scripts/musica.js'; import '../scripts/giro.js';</script>
 </body>
 </html>

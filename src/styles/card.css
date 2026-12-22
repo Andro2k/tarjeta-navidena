@@ -38,3 +38,16 @@ nav { position:absolute; left:8%; bottom:9%; display:flex; gap:.6rem; align-item
 .con-foto pre, .con-foto button { text-shadow:none; }
 #credito { position:absolute; right:1rem; bottom:.8rem; color:#fff; font-size:.75rem; text-shadow:0 1px 4px #000; }
 #credito[hidden] { display:none; }
+
+/* Giro de la tarjeta */
+.escena { height:100vh; height:100dvh; min-height:520px; overflow:hidden; perspective:1800px; background:#081a12; touch-action:pan-y; }
+.giro { position:relative; height:100%; transform-style:preserve-3d; transition:transform .9s ease; }
+.tarjeta, .reverso { position:absolute; inset:0; height:100%; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.reverso { transform:rotateY(180deg); display:grid; place-content:center; justify-items:start; gap:1rem; padding:2rem 8% 4rem; overflow-y:auto; background:#f3e0bf; color:#22382a; }
+.reverso > * { max-width:34rem; }
+.reverso h2 { font-size:clamp(2rem,6vw,3.5rem); }
+.reverso p, .reverso ul { margin:0; line-height:1.6; }
+.reverso ul { padding-left:1.2rem; }
+#girar { position:absolute; left:1rem; bottom:.8rem; z-index:2; font-size:.8rem; padding:.55rem .9rem; background:#000a; color:#fff; }
+.escena { position:relative; }
+@media (pointer:coarse) { #girar::after { content:" o desliza"; } }
