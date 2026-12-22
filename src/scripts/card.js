@@ -21,3 +21,20 @@ boton.addEventListener('click', () => {
   paso = (paso + 1) % respuestas.length;
   [document.querySelector('#respuesta').textContent, boton.textContent] = respuestas[paso];
 });
+
+// Fondo distinto en cada recarga; si falla, queda el diseño ilustrado
+async function ponerFondo() {
+  const res = await fetch('/api/fondo');
+  if (!res.ok) return;
+  const { imagen, fuente } = await res.json();
+  const foto = new Image();
+  foto.onload = () => {
+    tarjeta.style.setProperty('--foto', `url("${imagen}")`);
+    tarjeta.classList.add('con-foto');
+    const credito = document.querySelector('#credito');
+    credito.href = fuente;
+    credito.hidden = false;
+  };
+  foto.src = imagen;
+}
+ponerFondo().catch(() => {});

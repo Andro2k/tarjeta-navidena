@@ -24,3 +24,10 @@ button:focus-visible { outline:3px solid var(--tinta); outline-offset:3px; }
 nav { position:absolute; left:8%; bottom:9%; display:flex; gap:.6rem; align-items:center; }
 @media (max-width:700px) { .tarjeta { aspect-ratio:auto; height:92vh; min-height:640px; } .textos { top:52%; width:84%; } .esfera { height:48%; right:25%; } }
 @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+
+.tarjeta.con-foto { --tinta:#fff6e8; background:linear-gradient(90deg,#081a12e6 20%,#081a1233 75%),var(--foto) center/cover; }
+.con-foto .rama, .con-foto .esfera { display:none; }
+.con-foto .textos { text-shadow:0 2px 8px #000a; }
+.con-foto pre, .con-foto button { text-shadow:none; }
+#credito { position:absolute; right:1rem; bottom:.8rem; color:#fff; font-size:.75rem; text-shadow:0 1px 4px #000; }
+#credito[hidden] { display:none; }

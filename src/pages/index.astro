@@ -38,16 +38,16 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
 
     <div class="textos">
       <section class="activa">
-        <h1><em>Feliz</em> Navidad</h1>
+        <h1 aria-label="Feliz Navidad"><em>Feliz</em> Navidad</h1>
         <p>Que tus regalos sean muchos y tus bugs sean pocos, Aplicaciones Web.</p>
       </section>
       <section>
-        <h2><em>Abre tu</em> regalo</h2>
+        <h2 aria-label="Abre tu regalo"><em>Abre tu</em> regalo</h2>
         <pre id="respuesta" aria-live="polite">GET /api/navidad</pre>
         <button id="enviar">Enviar petición</button>
       </section>
       <section>
-        <h2><em>Próspero</em> año 2027</h2>
+        <h2 aria-label="Próspero año 2027"><em>Próspero</em> año 2027</h2>
         <p>Con cariño, {nombre}. Escuela Politécnica Nacional.</p>
       </section>
     </div>
@@ -57,6 +57,7 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
       <button data-paso="1" aria-label="Siguiente">›</button>
       <span id="contador">1 / 3</span>
     </nav>
+    <a id="credito" target="_blank" rel="noopener" hidden>Fondo: Wallhaven</a>
   </main>
   <script>import '../scripts/card.js';</script>
 </body>
