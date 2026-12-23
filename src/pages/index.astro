@@ -58,7 +58,6 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
       <button data-paso="-1" aria-label="Anterior">‹</button>
       <button data-paso="1" aria-label="Siguiente">›</button>
       <span id="contador">1 / 2</span>
-      <button class="girar">Girar tarjeta</button>
     </nav>
     <div id="dock">
       <a id="pista" target="_blank" rel="noopener" hidden></a>
@@ -107,7 +106,7 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
   <div id="portada" hidden>
     <button id="abrir" disabled>Cargando…</button>
   </div>
-  <button id="girar-atras" class="girar" hidden>Girar tarjeta</button>
+  <button id="esquina" aria-label="Girar tarjeta" title="Girar tarjeta"><span>¡Gírame!</span></button>
   </div>
   <script>import '../scripts/card.js'; import '../scripts/musica.js'; import '../scripts/giro.js';</script>
 </body>
