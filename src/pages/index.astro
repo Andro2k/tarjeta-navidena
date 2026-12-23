@@ -90,16 +90,27 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
           <li>Fondos de Wallhaven, pedidos desde el servidor para evitar el error de CORS.</li>
           <li>Música de Openverse, con espectro dibujado con Web Audio.</li>
           <li>Ícono de muérdago: Vecteezy.com.</li>
+          <li>Árbol 3D con Three.js.</li>
           <li>Publicada con Netlify.</li>
         </ul>
         <p class="ia">Herramienta de IA: Claude (Anthropic). Prompt principal: «Ayúdame a hacer una tarjeta navideña con Astro que se vea como mis referencias y gire por ambos lados»</p>
+        <button id="ver-arbol">Ver árbol 3D 🎄</button>
       </div>
       <div class="sellos">
         <figure class="estampilla"><img src="/img/epn.png" alt="Escudo de la EPN" /><figcaption>EPN Ecuador</figcaption></figure>
         <figure class="estampilla"><img src="/img/fablab.png" alt="Logo de FabLab" /><figcaption>FabLab</figcaption></figure>
         <span class="matasellos" aria-hidden="true">QUITO<br />25 DIC<br />2026</span>
-        <img class="monita" src="/img/monita.png" alt="Chica de anime vestida de Santa con un saco de regalos" />
+        <div class="stickers">
+          <img src="/img/monita.png" alt="Sticker de una chica vestida de Santa" />
+          <img src="/img/sticker%2001.jpg" alt="Sticker de un personaje con gorro y barba de Santa" />
+          <img src="/img/sticker%2002.png" alt="Sticker de un personaje verde con gorro navideño" />
+          <img src="/img/sticker%2003.png" alt="Sticker de una chica de pelo rosa vestida de Santa" />
+        </div>
       </div>
+    </div>
+    <div id="escenario" inert>
+      <canvas aria-label="Árbol de Navidad en 3D con regalos"></canvas>
+      <button id="guardar-arbol">Guardar árbol</button>
     </div>
   </aside>
   </div>
@@ -108,6 +119,6 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
   </div>
   <button id="esquina" aria-label="Girar tarjeta" title="Girar tarjeta"><span>¡Gírame!</span></button>
   </div>
-  <script>import '../scripts/card.js'; import '../scripts/musica.js'; import '../scripts/giro.js';</script>
+  <script>import '../scripts/card.js'; import '../scripts/musica.js'; import '../scripts/giro.js'; import '../scripts/arbol.js';</script>
 </body>
 </html>

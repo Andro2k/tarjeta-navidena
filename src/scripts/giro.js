@@ -18,13 +18,13 @@ document.querySelector('#esquina').addEventListener('click', () => girar(1));
 
 // PC: un clic en la tarjeta (fuera de botones y enlaces) la voltea
 escena.addEventListener('click', (e) => {
-  if (tipo === 'mouse' && !e.target.closest('button, a, input, #dock, #portada')) girar(1);
+  if (tipo === 'mouse' && !e.target.closest('button, a, input, #dock, #portada, #escenario')) girar(1);
 });
 
 // Celular: la tarjeta sigue al dedo mientras se arrastra
 escena.addEventListener('pointerdown', (e) => {
   tipo = e.pointerType;
-  if (tipo !== 'mouse' && !e.target.closest('button, a, input, #dock, #portada')) inicio = e.clientX;
+  if (tipo !== 'mouse' && !e.target.closest('button, a, input, #dock, #portada, #escenario')) inicio = e.clientX;
 });
 escena.addEventListener('pointermove', (e) => {
   if (inicio === null) return;
