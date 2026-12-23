@@ -9,6 +9,7 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Feliz Navidad, Aplicaciones Web</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&family=Oswald:wght@600&display=swap" />
 </head>
 <body>
@@ -59,9 +60,14 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
       <span id="contador">1 / 2</span>
     </nav>
     <div class="controles">
-      <button id="pausa" hidden>Detener fondo</button>
-      <button id="musica">Activar música</button>
+      <button id="pausa" aria-label="Detener fondo" title="Detener fondo" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 17l6-6 5 5 3-3 4 4" /></svg>
+      </button>
+      <button id="musica" class="apagado" aria-label="Activar música" title="Activar música">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>
+      </button>
     </div>
+    <a id="pista" target="_blank" rel="noopener" hidden></a>
     <a id="credito" target="_blank" rel="noopener" hidden>Fondo: Wallhaven</a>
   </main>
   <aside class="reverso" inert>
@@ -72,7 +78,8 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
         <ul>
           <li>Hecha con Astro, CSS en 3D y JavaScript.</li>
           <li>Fondos de Wallhaven, pedidos desde el servidor para evitar el error de CORS.</li>
-          <li>Música generada con Web Audio.</li>
+          <li>Música de Openverse, con «Jingle Bells» en Web Audio como respaldo.</li>
+          <li>Ícono de muérdago: Vecteezy.com.</li>
           <li>Publicada con Netlify.</li>
         </ul>
         <p class="ia">Herramienta de IA: Claude (Anthropic). Prompt principal: «Ayúdame a hacer una tarjeta navideña con Astro que se vea como mis referencias y gire por ambos lados»</p>

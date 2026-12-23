@@ -55,7 +55,8 @@ function programar() {
 
 pausa.addEventListener('click', () => {
   pausado = !pausado;
-  pausa.textContent = pausado ? 'Reanudar fondo' : 'Detener fondo';
+  pausa.classList.toggle('apagado', pausado);
+  pausa.title = pausa.ariaLabel = pausado ? 'Reanudar fondo' : 'Detener fondo';
   programar();
 });
 
