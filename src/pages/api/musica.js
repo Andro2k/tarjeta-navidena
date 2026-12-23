@@ -13,7 +13,8 @@ export async function GET() {
     const res = await fetch(API, { signal: AbortSignal.timeout(8000) });
     if (!res.ok) throw new Error(`Openverse ${res.status}`);
     const { results } = await res.json();
-    const pistas = results.map((p) => ({
+    // Solo los servidores que /api/pista admite
+    const pistas = results.filter((p) => /jamendo\.com|freesound\.org|wikimedia\.org/.test(p.url)).map((p) => ({
       url: p.url,
       titulo: p.title,
       autor: p.creator ?? 'Autor desconocido',

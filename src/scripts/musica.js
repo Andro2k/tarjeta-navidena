@@ -8,7 +8,38 @@ const melodia = [
 const PULSO = 0.27;
 
 const boton = document.querySelector('#musica');
-let audio, temporizador;
+const panel = document.querySelector('#panel');
+const saltar = document.querySelector('#saltar');
+const lienzo = document.querySelector('#espectro');
+const pincel = lienzo.getContext('2d');
+const enlace = document.querySelector('#pista');
+const reproductor = new Audio();
+
+let audio, analizador, sinte, temporizador;
+let pistas = [];
+let actual = 0;
+let sonando = false;
+
+// Lista de canciones; se pide al cargar para poder reproducir dentro del clic
+fetch('/api/musica')
+  .then((r) => (r.ok ? r.json() : []))
+  .then((lista) => { pistas = lista.sort(() => Math.random() - 0.5); })
+  .catch(() => {});
+
+// Todo el sonido pasa por el analizador que dibuja el espectro
+function prepararAudio() {
+  if (!audio) {
+    audio = new AudioContext();
+    analizador = audio.createAnalyser();
+    analizador.fftSize = 64;
+    analizador.connect(audio.destination);
+    const fuente = audio.createMediaElementSource(reproductor);
+    const volumen = audio.createGain();
+    volumen.gain.value = 0.5;
+    fuente.connect(volumen).connect(analizador);
+  }
+  audio.resume();
+}
 
 function tocar() {
   let t = audio.currentTime + 0.1;
@@ -19,7 +50,7 @@ function tocar() {
     nota.frequency.value = hz;
     volumen.gain.setValueAtTime(0.12, t);
     volumen.gain.exponentialRampToValueAtTime(0.001, t + pulsos * PULSO);
-    nota.connect(volumen).connect(audio.destination);
+    nota.connect(volumen).connect(sinte);
     nota.start(t);
     nota.stop(t + pulsos * PULSO);
     t += pulsos * PULSO;
@@ -27,56 +58,65 @@ function tocar() {
   temporizador = setTimeout(tocar, (t - audio.currentTime + 1) * 1000);
 }
 
-// Lista de canciones; se pide al cargar para poder reproducir dentro del clic
-let pistas = [];
-let actual = 0;
-let sonando = false;
-const reproductor = new Audio();
-reproductor.volume = 0.5;
-const enlace = document.querySelector('#pista');
-
-fetch('/api/musica')
-  .then((r) => (r.ok ? r.json() : []))
-  .then((lista) => { pistas = lista.sort(() => Math.random() - 0.5); })
-  .catch(() => {});
-
 function sintetizador(encender) {
-  if (encender && !audio) {
-    audio = new AudioContext();
+  clearTimeout(temporizador);
+  sinte?.disconnect();
+  sinte = null;
+  if (encender) {
+    sinte = audio.createGain();
+    sinte.connect(analizador);
     tocar();
-  } else if (!encender && audio) {
-    clearTimeout(temporizador);
-    audio.close();
-    audio = null;
   }
 }
 
 function reproducir() {
   const pista = pistas[actual];
-  if (!pista) return sintetizador(true);
-  reproductor.src = pista.url;
+  sintetizador(!pista);
+  saltar.hidden = pistas.length < 2;
+  enlace.hidden = !pista;
+  if (!pista) return;
+  reproductor.src = `/api/pista?u=${encodeURIComponent(pista.url)}`;
   enlace.textContent = `♪ ${pista.titulo} · ${pista.autor} (${pista.licencia})`;
   enlace.href = pista.fuente;
-  enlace.hidden = false;
   reproductor.play().catch(() => {});
+}
+
+function siguiente() {
+  actual = (actual + 1) % (pistas.length || 1);
+  reproducir();
 }
 
 // Si una canción no carga, se descarta y se pasa a la siguiente
 reproductor.addEventListener('error', () => {
   pistas.splice(actual, 1);
   actual %= pistas.length || 1;
-  enlace.hidden = true;
   if (sonando) reproducir();
 });
-reproductor.addEventListener('ended', () => {
-  actual = (actual + 1) % pistas.length;
-  reproducir();
-});
+reproductor.addEventListener('ended', siguiente);
+saltar.addEventListener('click', siguiente);
+
+function dibujar() {
+  if (!sonando) return;
+  const datos = new Uint8Array(analizador.frequencyBinCount);
+  analizador.getByteFrequencyData(datos);
+  pincel.clearRect(0, 0, lienzo.width, lienzo.height);
+  pincel.fillStyle = '#f2b84b';
+  const ancho = lienzo.width / 24;
+  for (let i = 0; i < 24; i++) {
+    const alto = Math.max(3, (datos[i] / 255) * lienzo.height);
+    pincel.fillRect(i * ancho, lienzo.height - alto, ancho - 3, alto);
+  }
+  requestAnimationFrame(dibujar);
+}
 
 function alternar() {
   sonando = !sonando;
-  if (sonando) reproducir();
-  else {
+  panel.hidden = !sonando;
+  if (sonando) {
+    prepararAudio();
+    reproducir();
+    dibujar();
+  } else {
     reproductor.pause();
     sintetizador(false);
     enlace.hidden = true;

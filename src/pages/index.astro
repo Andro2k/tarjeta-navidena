@@ -67,6 +67,12 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>
       </button>
     </div>
+    <div id="panel" hidden>
+      <canvas id="espectro" width="192" height="64" aria-hidden="true"></canvas>
+      <button id="saltar" aria-label="Siguiente canción" title="Siguiente canción" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM19 5v14" /></svg>
+      </button>
+    </div>
     <a id="pista" target="_blank" rel="noopener" hidden></a>
     <a id="credito" target="_blank" rel="noopener" hidden>Fondo: Wallhaven</a>
   </main>
