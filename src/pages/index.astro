@@ -1,4 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import epn from '../assets/epn.png';
+import fablab from '../assets/fablab.png';
+import monita from '../assets/monita.png';
+import sticker1 from '../assets/sticker-01.jpg';
+import sticker2 from '../assets/sticker-02.png';
+import sticker3 from '../assets/sticker-03.png';
 import '../styles/card.css';
 const nombre = 'Jose Luis Andino'; // Cambia aquí tu nombre
 const rama = Array.from({ length: 16 }, (_, i) => i);
@@ -48,6 +55,21 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
         <p>Gracias por un semestre de peticiones, errores de CORS y colecciones de MongoDB. Que estas fiestas traigan descanso, buena comida y cero pantallas rojas en la consola.</p>
       </section>
       <section>
+        <h2 aria-label="Nuestro semestre"><em>Nuestro</em> semestre</h2>
+        <p>200 OK: sobrevivimos. Empezamos con un «Hola mundo» en HTML y terminamos desplegando en la nube.</p>
+        <p>Gracias por las dudas compartidas, las capturas del error a medianoche y el «a mí sí me funciona».</p>
+      </section>
+      <section>
+        <h2 aria-label="Mis deseos"><em>Mis</em> deseos</h2>
+        <p>Que tu MongoDB conecte al primer intento, que Bootstrap no se descuadre y que ningún push sea rechazado.</p>
+        <p>Y que ese bug que solo aparece en la exposición se tome vacaciones para siempre.</p>
+      </section>
+      <section>
+        <h2 aria-label="Felices fiestas"><em>Felices</em> fiestas</h2>
+        <p>Cierra la laptop un rato: que no falten los pristiños con miel, la novena en familia y una buena siesta sin alarmas.</p>
+        <p>El código puede esperar; la gente que quieres, mejor no.</p>
+      </section>
+      <section>
         <h2 aria-label="Próspero año 2027"><em>Próspero</em> año 2027</h2>
         <p>Que el nuevo año compile a la primera: proyectos que sí se terminan, commits sin conflictos y despliegues en verde.</p>
         <p>Con cariño, {nombre}.<br />Escuela Politécnica Nacional.</p>
@@ -57,7 +79,7 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
     <nav aria-label="Páginas de la tarjeta">
       <button data-paso="-1" aria-label="Anterior">‹</button>
       <button data-paso="1" aria-label="Siguiente">›</button>
-      <span id="contador">1 / 2</span>
+      <span id="contador">1 / 5</span>
     </nav>
     <div id="dock">
       <a id="pista" target="_blank" rel="noopener" hidden></a>
@@ -97,14 +119,14 @@ const luces = Array.from({ length: 14 }, (_, i) => i);
         <button id="ver-arbol">Ver árbol 3D 🎄</button>
       </div>
       <div class="sellos">
-        <figure class="estampilla"><img src="/img/epn.png" alt="Escudo de la EPN" /><figcaption>EPN Ecuador</figcaption></figure>
-        <figure class="estampilla"><img src="/img/fablab.png" alt="Logo de FabLab" /><figcaption>FabLab</figcaption></figure>
+        <figure class="estampilla"><Image src={epn} width={360} alt="Escudo de la EPN" /><figcaption>EPN Ecuador</figcaption></figure>
+        <figure class="estampilla"><Image src={fablab} width={360} alt="Logo de FabLab" /><figcaption>FabLab</figcaption></figure>
         <span class="matasellos" aria-hidden="true">QUITO<br />25 DIC<br />2026</span>
         <div class="stickers">
-          <img src="/img/monita.png" alt="Sticker de una chica vestida de Santa" />
-          <img src="/img/sticker%2001.jpg" alt="Sticker de un personaje con gorro y barba de Santa" />
-          <img src="/img/sticker%2002.png" alt="Sticker de un personaje verde con gorro navideño" />
-          <img src="/img/sticker%2003.png" alt="Sticker de una chica de pelo rosa vestida de Santa" />
+          <Image src={monita} width={360} alt="Sticker de una chica vestida de Santa" />
+          <Image src={sticker1} width={360} alt="Sticker de un personaje con gorro y barba de Santa" class="redondo" />
+          <Image src={sticker2} width={360} alt="Sticker de un personaje verde con gorro navideño" />
+          <Image src={sticker3} width={360} alt="Sticker de una chica de pelo rosa vestida de Santa" class="grande" />
         </div>
       </div>
     </div>

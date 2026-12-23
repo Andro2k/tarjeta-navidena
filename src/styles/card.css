@@ -1,7 +1,6 @@
 * { box-sizing:border-box; margin:0; }
 body { font-family:Montserrat,sans-serif; }
 .tarjeta { --fondo:#2a4031; --tinta:#f4e3c4; position:relative; overflow:hidden; width:100%; height:100vh; height:100dvh; min-height:520px; background:var(--fondo); color:var(--tinta); transition:background .6s,color .6s; }
-.tarjeta[data-slide="2"] { --fondo:#f3e0bf; --tinta:#22382a; }
 .nieve { position:absolute; inset:0; background-image:radial-gradient(#fff8 2px,transparent 3px),radial-gradient(#fff6 3px,transparent 4px); background-size:110px 130px,190px 170px; animation:nevar 12s linear infinite; }
 @keyframes nevar { to { background-position:0 390px,0 340px; } }
 .rama { position:absolute; width:34%; fill:none; stroke:#4d7a55; stroke-width:7; stroke-linecap:round; }
@@ -104,7 +103,7 @@ button#esquina:focus-visible { outline:3px solid #ffd98a; outline-offset:-3px; }
 .stickers { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:1rem; }
 .stickers img { width:100%; height:clamp(90px,19vh,170px); object-fit:contain; animation:saltito 1.6s ease-in-out infinite alternate; }
 .stickers img:nth-child(even) { animation-delay:.8s; }
-.stickers img[src$=".jpg"] { width:auto; justify-self:center; border:4px solid #fff; border-radius:50%; aspect-ratio:1; }
+.stickers .redondo { width:auto; justify-self:center; border:4px solid #fff; border-radius:50%; aspect-ratio:1; }
 
 /* Árbol 3D: la postal se recuesta y el árbol se levanta */
 #ver-arbol { margin-top:1rem; background:#c22f4a; border-color:#c22f4a; font-size:.95rem; }
@@ -117,4 +116,4 @@ button#esquina:focus-visible { outline:3px solid #ffd98a; outline-offset:-3px; }
 #escenario canvas { width:100%; height:100%; touch-action:none; cursor:grab; }
 #guardar-arbol { position:absolute; bottom:1.5rem; left:50%; translate:-50%; background:#c22f4a; }
 .escena:has(.con-arbol) #esquina { display:none; }
-.stickers img[src$="03.png"] { scale:1.45; }
+.stickers .grande { scale:1.45; }
