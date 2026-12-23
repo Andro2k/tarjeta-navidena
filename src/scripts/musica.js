@@ -8,22 +8,25 @@ const melodia = [
 const PULSO = 0.27;
 
 const boton = document.querySelector('#musica');
-const panel = document.querySelector('#panel');
+const portada = document.querySelector('#portada');
+const abrir = document.querySelector('#abrir');
+const control = document.querySelector('#volumen');
+const deslizador = document.querySelector('#deslizador');
 const saltar = document.querySelector('#saltar');
 const lienzo = document.querySelector('#espectro');
 const pincel = lienzo.getContext('2d');
 const enlace = document.querySelector('#pista');
 const reproductor = new Audio();
 
-let audio, analizador, sinte, temporizador;
+let audio, analizador, ganancia, sinte, temporizador;
 let pistas = [];
 let actual = 0;
 let sonando = false;
 
-// Lista de canciones; se pide al cargar para poder reproducir dentro del clic
-fetch('/api/musica')
+// Lista de canciones; hasta tenerla no se puede abrir la tarjeta
+const lista = fetch('/api/musica')
   .then((r) => (r.ok ? r.json() : []))
-  .then((lista) => { pistas = lista.sort(() => Math.random() - 0.5); })
+  .then((l) => { pistas = l.sort(() => Math.random() - 0.5); })
   .catch(() => {});
 
 // Todo el sonido pasa por el analizador que dibuja el espectro
@@ -32,11 +35,10 @@ function prepararAudio() {
     audio = new AudioContext();
     analizador = audio.createAnalyser();
     analizador.fftSize = 64;
-    analizador.connect(audio.destination);
-    const fuente = audio.createMediaElementSource(reproductor);
-    const volumen = audio.createGain();
-    volumen.gain.value = 0.5;
-    fuente.connect(volumen).connect(analizador);
+    ganancia = audio.createGain();
+    ganancia.gain.value = deslizador.value / 100;
+    analizador.connect(ganancia).connect(audio.destination);
+    audio.createMediaElementSource(reproductor).connect(analizador);
   }
   audio.resume();
 }
@@ -76,7 +78,7 @@ function reproducir() {
   enlace.hidden = !pista;
   if (!pista) return;
   reproductor.src = `/api/pista?u=${encodeURIComponent(pista.url)}`;
-  enlace.textContent = `♪ ${pista.titulo} · ${pista.autor} (${pista.licencia})`;
+  enlace.textContent = `♪ ${pista.titulo}\n${pista.autor} (${pista.licencia})`;
   enlace.href = pista.fuente;
   reproductor.play().catch(() => {});
 }
@@ -95,30 +97,33 @@ reproductor.addEventListener('error', () => {
 reproductor.addEventListener('ended', siguiente);
 saltar.addEventListener('click', siguiente);
 
+// Espectro simétrico: los graves al centro y las barras crecen arriba y abajo
 function dibujar() {
-  if (!sonando) return;
-  const datos = new Uint8Array(analizador.frequencyBinCount);
-  analizador.getByteFrequencyData(datos);
   pincel.clearRect(0, 0, lienzo.width, lienzo.height);
-  pincel.fillStyle = '#f2b84b';
-  const ancho = lienzo.width / 24;
-  for (let i = 0; i < 24; i++) {
+  const datos = new Uint8Array(analizador.frequencyBinCount);
+  if (sonando) analizador.getByteFrequencyData(datos);
+  const mitad = lienzo.width / 2;
+  const ancho = mitad / 20;
+  pincel.fillStyle = '#ffd98a';
+  for (let i = 0; i < 20; i++) {
     const alto = Math.max(3, (datos[i] / 255) * lienzo.height);
-    pincel.fillRect(i * ancho, lienzo.height - alto, ancho - 3, alto);
+    const y = (lienzo.height - alto) / 2;
+    pincel.fillRect(mitad + i * ancho, y, ancho - 2, alto);
+    pincel.fillRect(mitad - (i + 1) * ancho, y, ancho - 2, alto);
   }
-  requestAnimationFrame(dibujar);
+  if (sonando) requestAnimationFrame(dibujar);
 }
 
 function alternar() {
   sonando = !sonando;
-  panel.hidden = !sonando;
+  prepararAudio();
   if (sonando) {
-    prepararAudio();
     reproducir();
     dibujar();
   } else {
     reproductor.pause();
     sintetizador(false);
+    saltar.hidden = true;
     enlace.hidden = true;
   }
   boton.classList.toggle('apagado', !sonando);
@@ -127,7 +132,26 @@ function alternar() {
 
 boton.addEventListener('click', alternar);
 
-// Los navegadores bloquean el audio hasta que la persona interactúa
-document.addEventListener('click', (e) => {
-  if (!sonando && !boton.contains(e.target)) alternar();
-}, { once: true });
+deslizador.addEventListener('input', () => {
+  document.querySelector('#nivel').textContent = `${deslizador.value} %`;
+  if (ganancia) ganancia.gain.value = deslizador.value / 100;
+});
+// En pantallas táctiles no hay cursor: se abre con un toque
+document.querySelector('#altavoz').addEventListener('click', () => control.classList.toggle('abierto'));
+
+// Si el navegador permite sonar solo, arranca; si lo bloquea, pide un toque
+async function iniciar() {
+  const prueba = new AudioContext();
+  const permitido = prueba.state === 'running';
+  prueba.close();
+  if (!permitido) portada.hidden = false;
+  await lista;
+  if (permitido) return alternar();
+  abrir.disabled = false;
+  abrir.textContent = 'Abrir tarjeta 🎄';
+}
+abrir.addEventListener('click', () => {
+  portada.hidden = true;
+  if (!sonando) alternar();
+});
+iniciar();
