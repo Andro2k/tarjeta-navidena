@@ -12,9 +12,10 @@ function girar(pasos) {
   const atras = Math.abs(angulo / 180) % 2 === 1;
   frente.inert = atras;
   reverso.inert = !atras;
+  document.querySelector('#girar-atras').hidden = !atras;
 }
 
-document.querySelector('#girar').addEventListener('click', () => girar(1));
+document.querySelectorAll('.girar').forEach((b) => b.addEventListener('click', () => girar(1)));
 
 // PC: un clic en la tarjeta (fuera de botones y enlaces) la voltea
 escena.addEventListener('click', (e) => {
